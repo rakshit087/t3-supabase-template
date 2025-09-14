@@ -6,7 +6,7 @@
 		"useIgnoreFile": true
 	},
 	"files": { "ignoreUnknown": false, "ignore": [] },
-	"formatter": { "enabled": true },
+	"formatter": { "enabled": true, "indentWidth": 2, "indentStyle": "tab" },
 	"organizeImports": { "enabled": true },
 	"linter": {
 		"enabled": true,
