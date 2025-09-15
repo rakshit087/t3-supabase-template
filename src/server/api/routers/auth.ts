@@ -1,7 +1,7 @@
+import { env } from "@/env";
+import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 
 export const authRouter = createTRPCRouter({
 	login: publicProcedure
@@ -15,6 +15,9 @@ export const authRouter = createTRPCRouter({
 			try {
 				const { error } = await ctx.supabase.auth.signInWithOtp({
 					email: input.email,
+					options: {
+						emailRedirectTo: `${env.NEXT_PUBLIC_SITE_URL}/api/auth/callback`,
+					},
 				});
 
 				if (error) {
