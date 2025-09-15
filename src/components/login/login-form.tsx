@@ -1,7 +1,9 @@
 "use client";
 
+import { api } from "@/trpc/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const formSchema = z.object({
-	email: z.string().email({
+	email: z.email({
 		message: "Please enter a valid email address.",
 	}),
 });
@@ -33,8 +35,14 @@ export function LoginForm({
 		},
 	});
 
+	const login = api.auth.login.useMutation({
+		onSuccess: () => {
+			toast.success("Check your email for the login link!");
+		},
+	});
+
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		console.log(values);
+		login.mutate(values);
 	}
 
 	return (
