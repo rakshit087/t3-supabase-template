@@ -1,6 +1,5 @@
-import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { createClient } from "@/lib/supabase/server";
+import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 
@@ -11,10 +10,10 @@ export const authRouter = createTRPCRouter({
 				email: z.string().email("Please provide a valid email address"),
 			}),
 		)
-		.mutation(async ({ input }) => {
+		.mutation(async ({ input, ctx }) => {
+			console.log("Login input:", input);
 			try {
-				const supabase = await createClient();
-				const { error } = await supabase.auth.signInWithOtp({
+				const { error } = await ctx.supabase.auth.signInWithOtp({
 					email: input.email,
 				});
 
@@ -30,6 +29,7 @@ export const authRouter = createTRPCRouter({
 					message: "OTP sent successfully to your email",
 				};
 			} catch (error) {
+				console.error("Error sending OTP:", error);
 				if (error instanceof TRPCError) {
 					throw error;
 				}
