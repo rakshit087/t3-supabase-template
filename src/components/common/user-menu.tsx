@@ -18,17 +18,14 @@ export default function UserMenu({ user }: Readonly<{ user: User }>) {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button
-					variant="ghost"
-					className="relative h-8 w-8 rounded-full transition-transform duration-200 hover:scale-105"
-				>
+				<Button variant="outline" size="icon" className="rounded-full">
 					<Avatar className="h-8 w-8">
 						<AvatarImage
 							src={user.user_metadata?.avatar_url || ""}
 							alt={user.user_metadata?.name || "User"}
 						/>
 						<AvatarFallback>
-							{user.user_metadata?.name?.[0]?.toUpperCase() || "U"}
+							{user.email?.charAt(0).toUpperCase() || "U"}
 						</AvatarFallback>
 					</Avatar>
 				</Button>

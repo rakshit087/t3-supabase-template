@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 import UserMenu from "./user-menu";
 
 export async function Navbar() {
@@ -21,6 +22,7 @@ export async function Navbar() {
 				</Link>
 
 				<div className="flex items-center space-x-4">
+					<ThemeToggle />
 					{user && <UserMenu user={user} />}
 				</div>
 			</div>
