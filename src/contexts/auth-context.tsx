@@ -7,6 +7,7 @@ import {
 	createContext,
 	useContext,
 	useEffect,
+	useMemo,
 	useState,
 } from "react";
 
@@ -33,22 +34,9 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
 	const [user, setUser] = useState<User | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
-	const supabase = createClient();
+	const supabase = useMemo(() => createClient(), []);
 
 	useEffect(() => {
-		// Check authentication on mount and subscribe to auth changes
-		const {
-			data: { subscription },
-		} = supabase.auth.onAuthStateChange(async (event, session) => {
-			if (event === "SIGNED_OUT") {
-				setUser(null);
-			} else if (session?.user) {
-				setUser(session.user);
-			}
-			setIsLoading(false);
-		});
-
-		// Initial auth check
 		const checkAuth = async () => {
 			try {
 				const {
@@ -67,11 +55,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
 		checkAuth();
 
-		// Cleanup subscription on unmount
+		const {
+			data: { subscription },
+		} = supabase.auth.onAuthStateChange(async (event, session) => {
+			if (event === "SIGNED_OUT") {
+				setUser(null);
+			} else if (session?.user) {
+				setUser(session.user);
+			}
+			setIsLoading(false);
+		});
+
 		return () => {
 			subscription.unsubscribe();
 		};
-	}, []);
+	}, [supabase.auth]);
 
 	const signOut = async () => {
 		await supabase.auth.signOut();
