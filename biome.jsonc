@@ -20,6 +20,9 @@
 					}
 				}
 			},
+			"correctness": {
+				"useExhaustiveDependencies": "info"
+			},
 			"recommended": true
 		}
 	}
