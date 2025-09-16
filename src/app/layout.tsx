@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/contexts/auth-context";
 import { TRPCReactProvider } from "@/trpc/react";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({
 						enableSystem
 						disableTransitionOnChange
 					>
-						{children}
+						<AuthProvider>{children}</AuthProvider>
 						<Toaster />
 					</ThemeProvider>
 				</TRPCReactProvider>

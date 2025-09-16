@@ -9,12 +9,11 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/contexts/auth-context";
 import type { User } from "@supabase/supabase-js";
 
 export default function UserMenu({ user }: Readonly<{ user: User }>) {
-	const supabase = createClient();
-	const { signOut } = supabase.auth;
+	const { signOut } = useAuth();
 
 	return (
 		<DropdownMenu>
@@ -44,7 +43,9 @@ export default function UserMenu({ user }: Readonly<{ user: User }>) {
 				<DropdownMenuSeparator />
 				<DropdownMenuItem
 					onClick={async () => {
-						await signOut();
+						signOut().then(() => {
+							window.location.reload();
+						});
 					}}
 					className="transition-colors duration-200 hover:bg-muted"
 				>
