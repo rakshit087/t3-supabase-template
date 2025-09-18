@@ -7,7 +7,7 @@ export const authRouter = createTRPCRouter({
 	login: publicProcedure
 		.input(
 			z.object({
-				email: z.string().email("Please provide a valid email address"),
+				email: z.email("Please provide a valid email address"),
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
@@ -17,6 +17,7 @@ export const authRouter = createTRPCRouter({
 					email: input.email,
 					options: {
 						emailRedirectTo: `${env.NEXT_PUBLIC_SITE_URL}/api/auth/callback`,
+						shouldCreateUser: true,
 					},
 				});
 
