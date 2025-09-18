@@ -1,29 +1,138 @@
-# Create T3 App
+# T3 Supabase Template
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+A feature-rich, production-ready template for building full-stack applications using the T3 stack, with Supabase for authentication and database.
 
-## What's next? How do I make an app with this?
+![Project Screenshot](https://example.com/screenshot.png) <!-- Replace with a real screenshot -->
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## ✨ Features
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with [shadcn/ui](https://ui.shadcn.com/) components
+- **API**: End-to-end typesafe APIs with [tRPC](https://trpc.io/)
+- **Database**: [PostgreSQL](https://www.postgresql.org/) from Supabase
+- **ORM**: [Drizzle ORM](https://orm.drizzle.team/) for typesafe database access
+- **Authentication**: [Supabase Auth](https://supabase.com/docs/guides/auth) with Magic Links (email OTP)
+- **UI Components**:
+  - Dark/light mode with `next-themes`
+  - Forms with `react-hook-form` and `zod`
+  - Toast notifications with `sonner`
+- **Code Quality**:
+  - Linting and formatting with [Biome](https://biomejs.dev/)
+  - Git hooks with [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/okonet/lint-staged)
+  - Conventional commits with [commitlint](https://commitlint.js.org/)
+- **Database Migrations**: Schema management and migrations with [Drizzle Kit](https://orm.drizzle.team/drizzle-kit/overview)
+- **Custom User Trigger**: SQL trigger to automatically sync new Supabase auth users to a public `users` table.
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+## 🚀 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+- [Bun](https://bun.sh/) (or `npm`/`yarn`/`pnpm`)
+- A [Supabase](https://supabase.com/) account
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+### 1. Clone the Repository
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+```bash
+git clone https://github.com/your-username/t3-supabase-template.git
+cd t3-supabase-template
+```
 
-## How do I deploy this?
+### 2. Install Dependencies
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+```bash
+bun install
+```
+
+### 3. Set Up Supabase
+
+1.  Go to the [Supabase Dashboard](https://app.supabase.com/) and create a new project.
+2.  Navigate to **Project Settings** > **API**.
+3.  Find your **Project URL** and `anon` **public** key.
+4.  Navigate to **Project Settings** > **Database**.
+5.  Find your database connection string.
+
+### 4. Configure Environment Variables
+
+Copy the `.env.example` file to a new file named `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Update the `.env` file with your Supabase project details:
+
+```env
+# Main database connection string (used by Drizzle)
+DATABASE_URL="your_supabase_connection_string"
+
+# Direct database connection string (for migrations)
+DATABASE_DIRECT_URL="your_supabase_direct_connection_string"
+
+# Supabase project URL
+NEXT_PUBLIC_SUPABASE_URL="your_supabase_project_url"
+
+# Supabase anon key
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your_supabase_anon_key"
+
+# Your local development URL
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+```
+
+### 5. Supabase Email Template Configuration
+
+For Magic Link authentication to work correctly, you need to update the default email templates in Supabase.
+
+1.  Go to your Supabase project dashboard.
+2.  Navigate to **Authentication** > **Email Templates**.
+3.  Update the **Confirm signup** and **Magic Link** templates to use the following URL format. This ensures users are redirected back to your application correctly after clicking the link in the email.
+
+    ```html
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup">Confirm your email</a>
+    ```
+    For Magic Link, the type would be `magiclink`.
+    ```html
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=magiclink">Log in</a>
+    ```
+
+### 6. Database Setup
+
+First, push the Drizzle schema to your Supabase database. This will create the tables defined in your schema (`src/server/db/schema.ts`).
+
+```bash
+bun db:push
+```
+
+Next, run the database migrations. This will execute any pending SQL migration files, such as the trigger to sync new users from Supabase Auth.
+
+```bash
+bun db:migrate
+```
+
+### 7. Run the Development Server
+
+You are now ready to start the development server.
+
+```bash
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+
+## 📜 Available Scripts
+
+- `bun dev`: Starts the development server.
+- `bun build`: Creates a production build.
+- `bun start`: Starts the production server.
+- `bun check`: Runs Biome to check for linting and formatting errors.
+- `bun db:push`: Pushes the Drizzle schema to the database.
+- `bun db:generate`: Generates Drizzle migrations based on schema changes.
+- `bun db:migrate`: Applies generated migrations to the database.
+- `bun db:studio`: Opens the Drizzle Studio to browse your database.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to open an issue or submit a pull request.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
