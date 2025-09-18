@@ -2,7 +2,6 @@
 
 A feature-rich, production-ready template for building full-stack applications using the T3 stack, with Supabase for authentication and database.
 
-![Project Screenshot](https://example.com/screenshot.png) <!-- Replace with a real screenshot -->
 
 ## ✨ Features
 
